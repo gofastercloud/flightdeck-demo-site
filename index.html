@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>25:00 — Focus | Pomodoro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-mode="focus">
+    <main class="app">
+      <header class="header">
+        <h1 class="app-title">Pomodoro</h1>
+        <nav class="mode-tabs" role="tablist" aria-label="Timer modes">
+          <button
+            type="button"
+            role="tab"
+            class="mode-tab is-active"
+            data-mode="focus"
+            aria-selected="true"
+          >
+            Focus
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="mode-tab"
+            data-mode="shortBreak"
+            aria-selected="false"
+          >
+            Short Break
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="mode-tab"
+            data-mode="longBreak"
+            aria-selected="false"
+          >
+            Long Break
+          </button>
+        </nav>
+      </header>
+
+      <section class="timer-card" aria-label="Pomodoro timer">
+        <div class="ring-wrapper">
+          <svg class="progress-ring" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="ring-track" cx="120" cy="120" r="108" />
+            <circle id="ring-progress" class="ring-progress" cx="120" cy="120" r="108" />
+          </svg>
+          <div class="timer-readout">
+            <time id="timer-display" class="timer-display" datetime="PT1500S">25:00</time>
+            <p id="mode-subtitle" class="mode-subtitle">Focus</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button type="button" id="toggle-btn" class="btn btn-primary" aria-pressed="false">
+            Start
+          </button>
+          <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+          <button type="button" id="skip-btn" class="btn btn-secondary">Skip</button>
+        </div>
+
+        <div class="session-tracker" aria-label="Session progress">
+          <div id="cycle-dots" class="cycle-dots" title="Focus sessions until long break">
+            <span class="cycle-dot"></span>
+            <span class="cycle-dot"></span>
+            <span class="cycle-dot"></span>
+            <span class="cycle-dot"></span>
+          </div>
+          <p id="completed-count" class="completed-count">0 sessions completed</p>
+        </div>
+
+        <p id="status-announcement" class="sr-only" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="shortcuts">
+        <span><kbd>Space</kbd> Start / Pause</span>
+        <span><kbd>R</kbd> Reset</span>
+        <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Modes</span>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
